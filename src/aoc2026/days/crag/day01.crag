@@ -1,0 +1,79 @@
+import "stdlib" as std;
+
+const PATH = "./inputs/day01.txt";
+
+fn count(s: str) -> usize {
+    let count: usize = 0;
+    for (let i = 0; i < s.len; i++){
+        if (s[i] == '\n')
+            count += 1;
+    }
+    return count;
+}
+
+fn part1() -> i32 {
+    // min 3 of all numbers
+    let buf = std.heap.alloc_arr::<usize>(1000);
+
+    const contents: str = std.fs.read_all(PATH) catch "";
+
+    for (let i: usize = 0; i < contents.len; i += 4) {
+        let v: i32 = (contents[i] as i32 - '0' as i32)*100 + (contents[i+1] as i32 -'0' as i32)*10 + (contents[i+2] as i32 -'0' as i32);
+        buf[v] += 1;
+    }
+
+
+    let k: [3]i32 = {0,0,0};
+
+    for (let i = 0; i < 3; i++) {
+        let mi: i32 = -1;
+        for (let j = 0; j < buf.len; j++){
+            if (buf[j] > k[i]) {
+                k[i] = buf[j];
+                mi = j;
+            }
+        }
+        buf[mi] = 0;
+        k[i] = mi+1;
+    }
+
+    std.cstdio.printf("%d\n", k[0] * k[1] * k[2]);
+
+    return 0;
+}
+
+fn part2() -> i32 {
+    // max 3 of all numbers
+    let buf = std.heap.alloc_arr::<usize>(1000);
+
+    const contents: str = std.fs.read_all(PATH) catch "";
+
+    for (let i: usize = 0; i < contents.len; i += 4) {
+        let v: i32 = (contents[i] as i32 - '0' as i32)*100 + (contents[i+1] as i32 -'0' as i32)*10 + (contents[i+2] as i32 -'0' as i32);
+        buf[v] += 1;
+    }
+
+    let k: [3]i32 = {1000,1000,1000};
+
+    for (let i = 0; i < 3; i++) {
+        let mi: i32 = 10000;
+        for (let j = 0; j < buf.len; j++){
+            if (buf[j] != 0 && buf[j] < k[i]) {
+                k[i] = buf[j];
+                mi = j;
+            }
+        }
+        buf[mi] = 10000;
+        k[i] = mi+1;
+    }
+
+    std.cstdio.printf("%d\n", k[0] * k[1] * k[2]);
+
+    return 0;
+}
+
+fn main() -> i32 {
+    part1();
+    part2();
+    return 0;
+}
