@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+# AoC asks that puzzle inputs not be shared publicly
+inputs/
+.aoc_session
+.env
