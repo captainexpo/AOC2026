@@ -11,9 +11,10 @@ DIRS8 = DIRS4 + [(-1, -1), (-1, 1), (1, 1), (1, -1)]
 
 
 def ints(s: str) -> list[int]:
-    """All integers (including negatives) appearing in a string."""
-    return [int(x) for x in _INT_RE.findall(s)]
+    return [int(x) for x in lines(s)]
 
+def lines(s: str) -> list[str]:
+    return s.strip().split('\n')
 
 def blocks(data: str) -> list[str]:
     """Split input into blank-line-separated chunks."""

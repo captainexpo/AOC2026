@@ -3,6 +3,7 @@
 import os
 from collections import defaultdict
 from itertools import permutations, combinations
+from functools import reduce
 
 
 # 1. File Handling
@@ -202,3 +203,7 @@ def shoelace_area(points):
         area += x1 * y2 - y1 * x2
 
     return abs(area) / 2
+
+def prod(l):
+    return reduce(lambda x, y: x * y, l)
+
