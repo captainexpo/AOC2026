@@ -1,0 +1,97 @@
+import "stdlib" as std;
+
+const PATH = "./inputs/day02.txt";
+
+fn count(s: str, c: u8) -> usize {
+    let count: usize = 0;
+    for (let i = 0; i < s.len; i++){
+        if (s[i] == c)
+            count += 1;
+    }
+    return count;
+}
+
+fn find(s: str, start: usize, c: u8) -> i32 {
+    for (let i = start; i < s.len; i++){
+        if (s[i] == c) return i;
+    }
+    return -1;
+}
+
+fn part1() -> i32 {
+    const colors: *const u8 = "roygbv";
+    let _waypoints: [10000]u8 = {0};
+    for (let i = 0; i < 10000; i++) _waypoints[i] = colors[i % 6];
+    let waypoints = newstr(_waypoints.ptr, _waypoints.len);
+
+    const contents: str = std.fs.read_all(PATH) catch "";
+
+    let d: i32 = 0;
+    let p: i32 = 0;
+    for (let i = 0; i < contents.len; i++) {
+        let k = contents[i];
+        if (k == '\n') continue;
+        let m = find(waypoints, p+1, k);
+        d += m - p;
+        p = m;
+    }
+    std.io.println(d);
+    return d;
+}
+
+fn sum<T>(arr: []T) -> T {
+    let k: T = 0;
+    for (let i = 0; i < arr.len; i++) k += arr[i];
+    return k;
+}
+
+
+fn part2() -> i32 {
+
+    const colors: *const u8 = "roygbv";
+    let _waypoints: [10000]u8 = {0};
+
+    const contents: str = std.fs.read_all(PATH) catch "";
+
+    for (let i = 0; i < 10000; i++){
+        _waypoints[i] = colors[i % 6];
+    }
+
+    let waypoints = newstr(_waypoints.ptr, _waypoints.len);
+
+    let c: [6]i32 = {0};
+    for (let i = 0; i < 6; i++){
+        c[i] = count(contents, colors[i]);
+    }
+
+    let d: i32 = 0;
+    let p: i32 = 0;
+
+    while (sum(c) > 0){
+        let m: i32 = 0;
+        let m_c: i32 = 0;
+        for (let i = 0; i < 6; i++){
+            let k = colors[i];
+            let v = c[i];
+
+            if (v == 0) continue;
+
+            let d1 = find(waypoints, p+1, k);
+            if (d1 > m) {
+                m = d1;
+                m_c = i;
+            }
+        }
+        c[m_c] -= 1;
+        d += m - p;
+        p = m;
+    }
+    std.io.println(d);
+    return d;
+}
+
+fn main() -> i32 {
+    part1();
+    part2();
+    return 0;
+}
