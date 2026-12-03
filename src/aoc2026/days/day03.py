@@ -4,9 +4,7 @@ import math
 def dist(a, b):
     return math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)
 
-# some functions taken out of the AOC_Helpers so pypy runs lmao
 def parse_grid(multi_line_string):
-
     return [list(line) for line in parse_lines(multi_line_string)]
 
 def parse_lines(multi_line_string):
@@ -15,33 +13,20 @@ def parse_lines(multi_line_string):
 
 
 def part1(data: str):
-    return 0
     grid = parse_grid(data)
-    n = 0
+    n = set()
     for y in range(len(grid)):
         for x in range(len(grid[0])):
-            for y1 in range(y + 1, len(grid)):
-                for x1 in range(x + 1, len(grid[0])):
-                    d1 = dist((x, y), (x1, y))
-                    k = [
-                        dist((x, y), (x1, y)),
-                        dist((x1, y), (x1, y1)),
-                        dist((x1, y1), (x, y1)),
-                        dist((x, y1), (x, y)),
-                    ]
-                    if not all(i == d1 for i in k):
-                        continue
-                    if (
-                        grid[x][y] == "#"
-                        and grid[x1][y] == "#"
-                        and grid[x][y1] == "#"
-                        and grid[x1][y1] == "#"
-                    ):
-                        n += 1
-        print(n)
+            for y1 in range(y+1, len(grid)):
+                for x1 in range(x+1, len(grid[0])):
+                    if (x - x1) != (y - y1): continue
+                    if (grid[x][y] =="#" and grid[x1][y] == "#" and grid[x][y1] == "#" and grid[x1][y1] == "#"):
+                        n.add((x,y,x1,y1))
+    print(n)
+    return len(n)
 
-    return n
 def rotate_point(point, origin, angle_degrees):
+    """Rotate a point counterclockwise by a given angle around a given origin."""
     angle_rad = math.radians(angle_degrees)
     px, py = point
     ox, oy = origin
@@ -57,10 +42,7 @@ def part2(data: str):
         x = 0
         for x in range(len(grid[0])):
             for y1 in range(y, len(grid)):
-                x1 = 0
-                while True:
-                    x1 = grid[0][x:].find("#")
-                    if (x1 == -1): break
+                for x1 in range(x, len(grid[0])):
                     p1 = (x, y)
                     p2 = (x1, y1)
 
@@ -87,6 +69,6 @@ def part2(data: str):
                         n.add(frozenset([p1,p2,p3,p4]))
         print(len(n))
     return len(n)
-
-
-part2(open("inputs/day03.txt", "r").read())
+f = open("inputs/day03.txt", "r").read()
+print(part1(f))
+print(part2(f))
