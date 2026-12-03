@@ -1,3 +1,6 @@
+import math
+
+
 def count_in_2d_matrix(vals: str, arr: list[list]):
     total = 0
     for i in arr:
@@ -60,6 +63,15 @@ def print_grid(grid):
     for row in grid:
         print(''.join(str(cell) for cell in row))
 
+def rotate_point(point, origin, angle_degrees):
+    """Rotate a point counterclockwise by a given angle around a given origin."""
+    angle_rad = math.radians(angle_degrees)
+    px, py = point
+    ox, oy = origin
+
+    qx = ox + math.cos(angle_rad) * (px - ox) - math.sin(angle_rad) * (py - oy)
+    qy = oy + math.sin(angle_rad) * (px - ox) + math.cos(angle_rad) * (py - oy)
+    return qx, qy
 
 def flood_fill(original_grid: list, wall_val="#", empty_val=".", use_inside: bool = False, inside_pos: tuple = (0, 0),
                fill_val="*"):
