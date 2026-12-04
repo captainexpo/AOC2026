@@ -67,7 +67,8 @@ def part2(data: str):
                             all(grid[i[0]][i[1]] == "#" for i in [p1, p2, p3, p4])
                     ):
                         n.add(frozenset([p1,p2,p3,p4]))
-        print(len(n))
+                        print(x, grid[y][x], x1, grid[y1][x1], p1, p2, p3, p4)
+        # print(len(n))
     return len(n)
 f = open("inputs/day03.txt", "r").read()
 print(part1(f))
