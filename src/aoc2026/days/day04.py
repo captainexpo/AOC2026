@@ -33,11 +33,11 @@ def solve_line(line: str):
     return m
 
 def solve_line2(line: str):
-    for i in range(1, len(line)):
+    for i in range(5, len(line)):
         sub = line[:i]
-        print(sub)
+        # print(sub)
         if is_valid(sub, line):
-            print(sub)
+            # print(sub)
             return i
 
 def is_valid(s, line):
@@ -49,6 +49,7 @@ def is_valid(s, line):
 
 # abhorrently slow
 def part1(data: str):
+    return 0
     lines = data.split("\n")
 
     return sum(map(solve_line, lines))

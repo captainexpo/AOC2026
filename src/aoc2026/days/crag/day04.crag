@@ -1,0 +1,59 @@
+import "stdlib" as std;
+
+const PATH = "./inputs/day04.txt";
+
+fn numlines(s: str) -> usize {
+    let count: usize = 0;
+    for (let i = 0; i < s.len; i++){
+        if (s[i] == '\n')
+            count += 1;
+    }
+    return count;
+}
+
+fn is_valid(s: str, line: str) -> bool {
+    for (let idx = 0; idx < line.len; idx++){
+        const i = line[idx];
+        const j = s[idx % s.len];
+        if (i != '?' && j != '?' && i != j) return false;
+    }
+    return true;
+}
+
+fn solve_line2(line: str) -> i32 {
+    // starts at five because 1 and 2 are false-positives. Very hacky
+    for (let i = 5; i < line.len; i++){
+        const sub = slice(line.ptr, i as usize) re str;
+        if (sub.len == 1 && sub[0] == '?') continue;
+        if (is_valid(sub, line)){
+            return i;
+        }
+    }
+    return 0;
+}
+
+fn part2() -> i32 {
+    // max 3 of all numbers
+    let buf = std.heap.alloc_arr::<usize>(1000);
+
+    const contents: str = std.fs.read_all(PATH) catch "";
+
+    let oneline = std.heap.alloc_arr::<u8>(contents.len - numlines(contents)) re str;
+
+    let j = 0;
+    for (let i = 0; i < contents.len; i++){
+        if (contents[i] == '\n') continue;
+        oneline[j] = contents[i];
+        j++;
+    }
+
+    std.io.println(solve_line2(oneline));
+
+    return 0;
+}
+
+fn main() -> i32 {
+    part2();
+    return 0;
+}
+
