@@ -7,7 +7,9 @@ authors = [
     { name = "Captainexpo-1", email = "captainexpo@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "networkx>=3.7",
+]
 
 [project.scripts]
 aoc2026 = "aoc2026:main"
