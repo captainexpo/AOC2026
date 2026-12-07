@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.14"
 dependencies = [
     "networkx>=3.7",
+    "z3-solver>=5.5.0.0",
 ]
 
 [project.scripts]
