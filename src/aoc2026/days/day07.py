@@ -84,59 +84,47 @@ vars = {}
 #             dep[j[0]] = ("off", complex(*map(int, j[2].split(","))), j[-1])
 #     return find2("X", coords, dep)
 
+s = Solver()
 def getoradd(v):
     if v in vars:
         return vars[v]
     vars[v] = RealVector(v, 2)
+    for k in vars[v]:
+        s.add(k >= 0)
     return vars[v]
 
 def part2(data: str):
     lines = data.splitlines()
-    dep = defaultdict(list)
-    s = Solver()
     for i in lines:
         j = i.split(" ")
         if j[2] == "at":
             n = complex(*map(int, j[3].split(',')))
-            dep[j[0]].append(("const", n))
+            s.add(getoradd(j[0])[0] == n.real)
+            s.add(getoradd(j[0])[1] == n.imag)
         elif j[2] == "between":
-            dep[j[0]].append(("bet", j[3], j[5]))
+            this_x = getoradd(j[0])[0]
+            this_y = getoradd(j[0])[1]
+
+            point_1_x = getoradd(j[3])[0]
+            point_1_y = getoradd(j[3])[1]
+
+            point_2_x = getoradd(j[5])[0]
+            point_2_y = getoradd(j[5])[1]
+
+            s.add(this_x == (point_1_x+point_2_x)/2)
+            s.add(this_y == (point_1_y+point_2_y)/2)
         else:
-            dep[j[0]].append(("off", complex(*map(int, j[2].split(','))), j[-1]))
-    pprint(dep)
-    for k, _vals in dep.items():
-        for vals in _vals:
-            # print(k, vals)
-            if vals[0] == "const":
-                s.add(getoradd(k)[0] == vals[1].real)
-                s.add(getoradd(k)[1] == vals[1].imag)
-            elif vals[0] == "bet":
-                this_x = getoradd(k)[0]
-                this_y = getoradd(k)[1]
+            n = complex(*map(int, j[2].split(',')))
+            this_x = getoradd(j[0])[0]
+            this_y = getoradd(j[0])[1]
 
-                point_1_x = getoradd(vals[1])[0]
-                point_1_y = getoradd(vals[1])[1]
+            point_x = getoradd(j[-1])[0]
+            point_y = getoradd(j[-1])[1]
 
-                point_2_x = getoradd(vals[2])[0]
-                point_2_y = getoradd(vals[2])[1]
+            s.add(this_x == point_x + n.real)
+            s.add(this_y == point_y + n.imag)
 
-                s.add(this_x == (point_1_x+point_2_x)/2)
-                s.add(this_y == (point_1_y+point_2_y)/2)
-            elif vals[0] == "off":
-                this_x = getoradd(k)[0]
-                this_y = getoradd(k)[1]
-
-                point_x = getoradd(vals[2])[0]
-                point_y = getoradd(vals[2])[1]
-
-                s.add(this_x == point_x + vals[1].real)
-                s.add(this_y == point_y + vals[1].imag)
-    for v in vars.values():
-        for m in v:
-            s.add(m >= 0)
-
-    # s.add(*(vars["SHOVEL"][i] == [19385,14297][i] for i in [0,1]))
     if s.check() == sat:
         m = s.model()
-        print(m[vars["X"][0]], m[vars["X"][1]])
+        return m[vars["X"][0]], m[vars["X"][1]]
 
