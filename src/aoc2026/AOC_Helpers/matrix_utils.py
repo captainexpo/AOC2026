@@ -35,12 +35,12 @@ def remove_duplicates_across_keys(d):
 
 # 2. Grid and Matrix Utilities
 def get_neighbors(x, y, grid):
-    directions = [(0, 1), (1, 0), (-1, 0), (0, -1), (1,1), (-1, -1), (1, -1), (-1, 1)]  # 4-directional
+    directions = [("R", 1, 0), ("D", 0, 1), ("L", -1, 0), ("U", 0, -1)]
     neighbors = []
-    for dx, dy in directions:
+    for l, dx, dy in directions:
         nx, ny = x + dx, y + dy
         if 0 <= nx < len(grid) and 0 <= ny < len(grid[0]):
-            neighbors.append((nx, ny))
+            neighbors.append((l, nx, ny))
     return neighbors
 
 
