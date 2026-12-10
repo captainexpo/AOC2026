@@ -33,45 +33,24 @@ def dijkstra(use_graph=False, grid=None, graph=None, grid_wall_val="#"):
         return dijkstra_grid(grid, grid_wall_val)
 
 
-def dijkstra_grid(grid, wall_val):
-    if not grid:
-        return 0, []
-
+def dijkstra_grid(grid, start):
     rows, cols = len(grid), len(grid[0])
-    distances = {(i, j): float('inf') for i in range(rows) for j in range(cols)}
-    distances[(0, 0)] = grid[0][0]
-
-    min_heap = [(distances[(0, 0)], (0, 0))]
-    path = {}
-
-    while min_heap:
-        dist, node = heapq.heappop(min_heap)
-        if node == (rows - 1, cols - 1):
-            break
-
-        for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:
-            x, y = node[0] + dx, node[1] + dy
-            if 0 <= x < rows and 0 <= y < cols and grid[x][y] != wall_val:
-                alt = dist + grid[x][y]
-                if alt < distances[(x, y)]:
-                    distances[(x, y)] = alt
-                    heapq.heappush(min_heap, (alt, (x, y)))
-                    path[(x, y)] = node
-
-    if (rows - 1, cols - 1) not in path:
-        return -1, []
-
-    total_dist = distances[(rows - 1, cols - 1)]
-    path_points = []
-    current = (rows - 1, cols - 1)
-
-    while current:
-        path_points.append(current)
-        current = path.get(current)
-
-    path_points.reverse()
-    return total_dist, path_points
-
+    dist = [[float('inf')] * cols for _ in range(rows)]
+    sr, sc = start
+    dist[sr][sc] = grid[sr][sc]
+    heap = [(dist[sr][sc], sr, sc)]
+    while heap:
+        d, r, c = heapq.heappop(heap)
+        if d > dist[r][c]:
+            continue
+        for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < rows and 0 <= nc < cols:
+                nd = d + grid[nr][nc]
+                if nd < dist[nr][nc]:
+                    dist[nr][nc] = nd
+                    heapq.heappush(heap, (nd, nr, nc))
+    return dist
 
 def dijkstra_graph(graph):
     if not graph:

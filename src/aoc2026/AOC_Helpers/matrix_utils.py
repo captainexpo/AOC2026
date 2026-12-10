@@ -43,6 +43,17 @@ def get_neighbors(x, y, grid):
             neighbors.append((l, nx, ny))
     return neighbors
 
+def get_neighbors_none(x, y, grid, wall):
+    directions = [("R", 1, 0), ("D", 0, 1), ("L", -1, 0), ("U", 0, -1)]
+    neighbors = {}
+    for l, dx, dy in directions:
+        nx, ny = x + dx, y + dy
+        if 0 <= nx < len(grid[0]) and 0 <= ny < len(grid) and grid[ny][nx] != wall:
+            neighbors[l] = (nx, ny)
+    return neighbors
+
+
+
 
 def get_neighbors_with_wrap_around(x, y, grid):
     directions = [(0, 1, (1,0)), (1, 0, (0,1)), (-1, 0, (0,-1)), (0, -1, (-1,0))]  # 4-directional with labels
@@ -150,3 +161,8 @@ def invert_horizontal(matrix):
 def invert_vertical(matrix):
     """Invert (flip) a 2D matrix vertically."""
     return matrix[::-1]
+
+def oob(grid, n):
+    if n[0] < 0 or n[0] >= len(grid[0]): return True
+    if n[1] < 0 or n[1] >= len(grid): return True
+    return False
