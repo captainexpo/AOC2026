@@ -52,6 +52,7 @@ def dijkstra_grid(grid, start):
                     heapq.heappush(heap, (nd, nr, nc))
     return dist
 
+
 def dijkstra_graph(graph):
     if not graph:
         return 0, []
